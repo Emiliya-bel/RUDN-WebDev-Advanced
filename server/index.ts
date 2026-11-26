@@ -1,5 +1,6 @@
 import express from 'express';
 import { createCard, deleteCard, getAllCards } from './services/cards.service.ts';
+import { cardsRouter } from "./routes/cards.routes.ts";
 
 const app = express();
 
@@ -28,4 +29,5 @@ app.delete('/cards',(req,res)=>{
     }
     res.sendStatus(200);
 })
+app.use("/cards", cardsRouter);
 app.listen(3001);
