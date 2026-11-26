@@ -35,3 +35,13 @@ export function deleteCard(id: string){
     cards = newCards;
     return isDeleted;
 }
+export async function updateDone(id: string, isDone: boolean): Promise<Card | null> {
+  const card = cards.find((c) => c.id === id);
+  
+  if (!card) {
+    return null;
+  }
+  
+  card.isDone = isDone;
+  return card;
+}
