@@ -4,8 +4,10 @@ import { cardsRouter } from "./routes/cards.routes.ts";
 
 const app = express();
 
+app.use(express.json());
+
 app.get('/cards',(req,res)=> {
-    res.json(getAllCards);
+    res.json(getAllCards());
 });
 
 app.post('/cards',(req,res)=>{
