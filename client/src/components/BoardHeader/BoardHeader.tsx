@@ -1,11 +1,23 @@
 import styles from "./BoardHeader.module.css";
 
-export function BoardHeader() {
+type Props = {
+  hideDone: boolean;
+  onHideDoneChange: (value: boolean) => void;
+};
+
+export function BoardHeader({ hideDone, onHideDoneChange }: Props) {
   return (
     <header className={styles.header}>
       <h1 className={styles.title}>Канбан-доска</h1>
       <div className={styles.controls}>
-        {/* Место для будущих элементов управления: фильтры, профиль пользователя */}
+        <label style={{ display: "flex", alignItems: "center", gap: "8px", cursor: "pointer" }}>
+          <input
+            type="checkbox"
+            checked={hideDone}
+            onChange={(e) => onHideDoneChange(e.target.checked)}
+          />
+          Скрыть выполненные
+        </label>
       </div>
     </header>
   );
