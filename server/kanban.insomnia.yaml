@@ -1,0 +1,257 @@
+type: collection.insomnia.rest/5.0
+schema_version: '5.1'
+name: Kanban API — KAN-7
+meta:
+  id: wrk_d49d2b6a0fae4a248738bbd0f6499ed7
+  created: 1797951654108
+  modified: 1797951654108
+description: 'Коллекция для ручной проверки на тестовом сервере с начальными данными из db/seed.sql. Запросы выполняются по
+  отдельности: перед изменением данных убедитесь, что сервер подключён к kanban_test. Пароли anna@example.com и boris@example.com
+  — учебные тестовые значения, не данные рабочей БД.'
+collection:
+- name: auth
+  meta:
+    id: fld_03f60583be5346e1ae4e888eddd70613
+    created: 1797951654108
+    modified: 1797951654108
+  children:
+  - url: '{{ _.baseUrl }}/auth/register'
+    name: Регистрация
+    meta:
+      id: req_daaeb4722bc945718ba4ca83b4fba264
+      created: 1797951654108
+      modified: 1797951654108
+      sortKey: 1797951654108
+    method: POST
+    body:
+      mimeType: application/json
+      text: "{\n  \"email\": \"{{ _.newEmail }}\",\n  \"password\": \"{{ _.newPassword }}\"\n}"
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/auth/login'
+    name: Вход Анной
+    meta:
+      id: req_54f5c8c986954252a5b8e20e4dcd709c
+      created: 1797951654108
+      modified: 1797951654108
+      sortKey: 1797951654109
+    method: POST
+    body:
+      mimeType: application/json
+      text: "{\n  \"email\": \"anna@example.com\",\n  \"password\": \"qwerty123\"\n}"
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/auth/login'
+    name: Вход Борисом
+    meta:
+      id: req_1109e8c34b5e4b2fbdac7693a930fd5d
+      created: 1797951654108
+      modified: 1797951654108
+      sortKey: 1797951654110
+    method: POST
+    body:
+      mimeType: application/json
+      text: "{\n  \"email\": \"boris@example.com\",\n  \"password\": \"qwerty123\"\n}"
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/auth/logout'
+    name: Выход
+    meta:
+      id: req_686ed41b26414e6eb87d73bc453ef445
+      created: 1797951654108
+      modified: 1797951654108
+      sortKey: 1797951654111
+    method: POST
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: cards
+  meta:
+    id: fld_bed5132ce8814fd098a7e1fab4e59a01
+    created: 1797951654108
+    modified: 1797951654108
+  children:
+  - url: '{{ _.baseUrl }}/cards'
+    name: Чтение карточек
+    meta:
+      id: req_cb3d6a3fa4bb4f1dac3f97648449a50a
+      created: 1797951654108
+      modified: 1797951654108
+      sortKey: 1797951654108
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/cards?hideDone=true'
+    name: Скрыть выполненные
+    meta:
+      id: req_12b1d6263d264396a9f03f2be9de531c
+      created: 1797951654108
+      modified: 1797951654108
+      sortKey: 1797951654109
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/cards'
+    name: Создание карточки
+    meta:
+      id: req_f2c6059cb27d4a229309e3c66a4c85ae
+      created: 1797951654108
+      modified: 1797951654108
+      sortKey: 1797951654110
+    method: POST
+    body:
+      mimeType: application/json
+      text: "{\n  \"title\": \"Новая карточка\"\n}"
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/cards/{{ _.cardId }}'
+    name: Установка статуса
+    meta:
+      id: req_dd2e4a6a318643478c995e7ef60502ee
+      created: 1797951654108
+      modified: 1797951654108
+      sortKey: 1797951654111
+    method: PATCH
+    body:
+      mimeType: application/json
+      text: "{\n  \"isDone\": true\n}"
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/cards/{{ _.cardId }}'
+    name: Удаление карточки
+    meta:
+      id: req_618c1aa9af0a442fb24932e63d1b297b
+      created: 1797951654108
+      modified: 1797951654108
+      sortKey: 1797951654112
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/cards/{{ _.foreignCardId }}'
+    name: Удаление чужой карточки
+    meta:
+      id: req_f73794899e6a4c82af845811c968c4d3
+      created: 1797951654108
+      modified: 1797951654108
+      sortKey: 1797951654113
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/cards/999'
+    name: Несуществующая карточка
+    meta:
+      id: req_b99b02964ec44347bc64d52d1bb7b8fc
+      created: 1797951654108
+      modified: 1797951654108
+      sortKey: 1797951654114
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.baseUrl }}/cards/abc'
+    name: Неверный ID
+    meta:
+      id: req_7148cedbeaa645bab9579dd64da087a0
+      created: 1797951654108
+      modified: 1797951654108
+      sortKey: 1797951654115
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+environments:
+  name: Base Environment
+  meta:
+    id: env_9831d3033dac4b48b8043b4afdd1cb0e
+    created: 1797951654108
+    modified: 1797951654108
+  data:
+    baseUrl: http://localhost:3001
+    cardId: '1'
+    foreignCardId: '3'
+    newEmail: insomnia-test@example.com
+    newPassword: test1234
