@@ -28,13 +28,6 @@ describe("GET /cards", () => {
 });
 
 describe("POST /cards", () => {
-  it("без входа отвечает 401", async () => {
-    const res = await request(app).post("/cards")
-      .send({ title: "Новая карточка" });
-
-    expect(res.status).toBe(401);
-  });
-
   it("после входа создаёт нужную карточку", async () => {
     const agent = await loginAs("anna@example.com");
     const res = await agent.post("/cards")
@@ -42,6 +35,13 @@ describe("POST /cards", () => {
 
     expect(res.status).toBe(201);
     expect(res.body.title).toBe("Новая карточка");
+  });
+
+  it("без входа отвечает 401", async () => {
+    const res = await request(app).post("/cards")
+      .send({ title: "Новая карточка" });
+
+    expect(res.status).toBe(401);
   });
 });
 
