@@ -1,37 +1,26 @@
-import {Card} from "../types/card.ts";
 
-export let cards: Card[] = [{
-    id: '1',
-    title:'Hello world',
-    isUrgent: false,
-    isDone: false,
-}]
+import type { Card } from "../types/card.ts";
+import * as cardsRepository from "../repositories/cards.repository.ts";
 
-export function getAllCards(){
-    return cards;
+export async function getAllCards(hideDone?: boolean): Promise<Card[]> {
+  return cardsRepository.findAllCards(hideDone);
 }
 
-export function createCard(title: string){
-    const newCard: Card = {
-        id: "",
-        title: "",
-        isDone: false,
-        isUrgent: false
-    };
-
-    cards.push(newCard);
-
-    return newCard;
+export async function createCard(title: string, ownerId: string): Promise<Card> {
+  return cardsRepository.insertCard(title, ownerId);
 }
 
-export function deleteCard(id: string){
-    const newCards = cards.filter(
-        card => card.id !==id
-    );
+export async function updateDone(
+  id: string,
+  isDone: boolean
+): Promise<Card | null> {
+  return cardsRepository.updateCardDone(id, isDone);
+}
 
-    const isDeleted = 
-    newCards.length !== cards.length;
-
-    cards = newCards;
-    return isDeleted;
+export async function deleteCard(
+  id: string,
+  requesterId: string,
+  role: string
+): Promise<"ok" | "not-found" | "forbidden"> {
+  return cardsRepository.removeCard(id, requesterId, role);
 }
